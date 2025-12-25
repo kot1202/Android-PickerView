@@ -26,7 +26,7 @@ import java.util.List;
  * @author 小嵩
  * @date 2017-3-16
  */
-public class JsonDataActivity extends AppCompatActivity implements View.OnClickListener {
+public class JsonDataActivity extends AppCompatActivity {
 
 
     private List<JsonBean> options1Items = new ArrayList<>();
@@ -78,26 +78,17 @@ public class JsonDataActivity extends AppCompatActivity implements View.OnClickL
     };
 
     private void initView() {
-        findViewById(R.id.btn_data).setOnClickListener(this);
-        findViewById(R.id.btn_show).setOnClickListener(this);
+        findViewById(R.id.btn_data).setOnClickListener(v -> {
+            mHandler.sendEmptyMessage(MSG_LOAD_DATA);
+        });
+        findViewById(R.id.btn_show).setOnClickListener(v -> {
+            if (isLoaded) {
+                showPickerView();
+            } else {
+                Toast.makeText(JsonDataActivity.this, "Please waiting until the data is parsed", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
-
-    @Override
-    public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.btn_data:
-                mHandler.sendEmptyMessage(MSG_LOAD_DATA);
-                break;
-            case R.id.btn_show:
-                if (isLoaded) {
-                    showPickerView();
-                } else {
-                    Toast.makeText(JsonDataActivity.this, "Please waiting until the data is parsed", Toast.LENGTH_SHORT).show();
-                }
-                break;
-        }
-    }
-
 
     private void showPickerView() {// 弹出选择器
 

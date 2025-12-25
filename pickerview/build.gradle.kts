@@ -1,26 +1,23 @@
-apply plugin: 'com.android.library'
-apply plugin: 'com.github.dcendents.android-maven'
-//apply plugin: 'com.novoda.bintray-release'//添加JCenter插件
-
-
+plugins {
+    alias(libs.plugins.android.library)
+}
 
 android {
-    compileSdkVersion 26
+    compileSdk {
+        version = release(36)
+    }
+    namespace = "com.bigkoo.pickerview"
 
     defaultConfig {
-        minSdkVersion 14
-        targetSdkVersion 26
-        versionCode 34
-        versionName "4.1.9"
+        minSdk = 24
     }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
-    }
-    lintOptions {
-        abortOnError false
     }
 }
 
@@ -44,7 +41,7 @@ android {
 
 dependencies {
 //    compile fileTree(include: ['*.jar'], dir: 'libs')
-    api project(path: ':wheelview')
+    api(project(":wheelview"))
 //    api 'com.contrarywind:wheelview:4.1.0'
-    implementation 'com.android.support:support-annotations:28.0.0'
+//    implementation 'com.android.support:support-annotations:28.0.0'
 }
